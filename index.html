@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Passforge — Password Generator</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <div class="grid-bg" aria-hidden="true"></div>
+
+  <div class="app">
+
+    <header class="header">
+      <div class="brand">
+        <span class="brand-icon">⌗</span>
+        <span class="brand-name">PASSFORGE</span>
+      </div>
+      <p class="tagline">Strong passwords, instantly.</p>
+    </header>
+
+    <!-- Output display -->
+    <section class="output-section">
+      <div class="password-display" id="password-display">
+        <span class="password-text" id="password-text">Click generate to start</span>
+        <button class="icon-btn copy-btn" id="copy-btn" title="Copy password" aria-label="Copy password">
+          <svg id="copy-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+          <svg id="check-icon" class="hidden" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        </button>
+      </div>
+
+      <!-- Strength bar -->
+      <div class="strength-row">
+        <div class="strength-bars">
+          <div class="bar" id="bar-1"></div>
+          <div class="bar" id="bar-2"></div>
+          <div class="bar" id="bar-3"></div>
+          <div class="bar" id="bar-4"></div>
+        </div>
+        <span class="strength-label" id="strength-label">—</span>
+      </div>
+    </section>
+
+    <!-- Controls -->
+    <section class="controls-section">
+
+      <!-- Length slider -->
+      <div class="control-group">
+        <div class="control-header">
+          <label for="length-slider" class="control-label">Length</label>
+          <span class="control-value" id="length-value">16</span>
+        </div>
+        <div class="slider-track">
+          <input type="range" id="length-slider" min="4" max="64" value="16" class="slider" />
+        </div>
+        <div class="slider-ticks">
+          <span>4</span><span>16</span><span>32</span><span>64</span>
+        </div>
+      </div>
+
+      <!-- Toggles -->
+      <div class="toggles-grid">
+        <label class="toggle-card">
+          <input type="checkbox" id="uppercase" checked />
+          <div class="toggle-inner">
+            <span class="toggle-sample">A–Z</span>
+            <span class="toggle-name">Uppercase</span>
+          </div>
+          <div class="toggle-switch"></div>
+        </label>
+
+        <label class="toggle-card">
+          <input type="checkbox" id="lowercase" checked />
+          <div class="toggle-inner">
+            <span class="toggle-sample">a–z</span>
+            <span class="toggle-name">Lowercase</span>
+          </div>
+          <div class="toggle-switch"></div>
+        </label>
+
+        <label class="toggle-card">
+          <input type="checkbox" id="numbers" checked />
+          <div class="toggle-inner">
+            <span class="toggle-sample">0–9</span>
+            <span class="toggle-name">Numbers</span>
+          </div>
+          <div class="toggle-switch"></div>
+        </label>
+
+        <label class="toggle-card">
+          <input type="checkbox" id="symbols" />
+          <div class="toggle-inner">
+            <span class="toggle-sample">!@#</span>
+            <span class="toggle-name">Symbols</span>
+          </div>
+          <div class="toggle-switch"></div>
+        </label>
+
+        <label class="toggle-card">
+          <input type="checkbox" id="no-ambiguous" />
+          <div class="toggle-inner">
+            <span class="toggle-sample">0O1l</span>
+            <span class="toggle-name">No Similar</span>
+          </div>
+          <div class="toggle-switch"></div>
+        </label>
+
+        <label class="toggle-card">
+          <input type="checkbox" id="no-repeat" />
+          <div class="toggle-inner">
+            <span class="toggle-sample">aab</span>
+            <span class="toggle-name">No Repeat</span>
+          </div>
+          <div class="toggle-switch"></div>
+        </label>
+      </div>
+
+      <!-- Actions -->
+      <div class="actions">
+        <button class="btn btn-primary" id="generate-btn">
+          Generate
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </button>
+        <button class="btn btn-outline" id="history-btn">
+          History <span class="history-count" id="history-count">0</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- History panel -->
+    <section class="history-panel hidden" id="history-panel">
+      <div class="history-header">
+        <span class="history-title">Recent Passwords</span>
+        <button class="text-btn" id="clear-history-btn">Clear all</button>
+      </div>
+      <ul class="history-list" id="history-list"></ul>
+    </section>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
